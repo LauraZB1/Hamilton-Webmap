@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Hamilton Web Map</title>
+
+  <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/themes/light/main.css" />
+  <script src="https://js.arcgis.com/4.34/"></script>
+
+  <style>
+    html,
+    body,
+    #viewDiv {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+
+  <script>
+    require([
+      "esri/Map",
+      "esri/views/MapView",
+      "esri/layers/GraphicsLayer",
+      "esri/widgets/Sketch",
+      "esri/widgets/ScaleBar",
+      "esri/widgets/Home",
+      "esri/widgets/Search",
+      "esri/widgets/Measurement",
+      "esri/widgets/BasemapToggle"
+    ], function(
+      Map, MapView, GraphicsLayer, Sketch, ScaleBar, Home,
+      Search, Measurement, BasemapToggle
+    ) {
+      const graphicsLayer = new GraphicsLayer();
+      const map = new Map({
+        basemap: "topo-vector",
+        layers: [graphicsLayer]
+      });
+      const view = new MapView({
+        container: "viewDiv",
+        map: map,
+        zoom: 12,
+        center: [-79.8711, 43.2557]
+      });
+      view.when(() => {
+        // Sketch
+        const sketch = new Sketch({
+          layer: graphicsLayer,
+          view: view
+        });
+        view.ui.add(sketch, "top-right");
+        // Scale bar
+        const scaleBar = new ScaleBar({
+          view: view,
+          unit: "metric"
+        });
+        view.ui.add(scaleBar, "bottom-left");
+        // Home
+        const home = new Home({
+          view: view
+        });
+        view.ui.add(home, "top-left");
+        // 🔎 Search
+        const search = new Search({
+          view: view
+        });
+        view.ui.add(search, "top-left");
+        // 📐 Measurement
+        const measurement = new Measurement({
+          view: view
+        });
+        view.ui.add(measurement, "top-right");
+        // 🗺️ Basemap toggle
+        const basemapToggle = new BasemapToggle({
+          view: view,
+          nextBasemap: "hybrid"
+        });
+        view.ui.add(basemapToggle, "bottom-right");
+      });
+    });
+  </script>
+</head>
+
+<body>
+  <div id="viewDiv"></div>
+</body>
+
+</html>
